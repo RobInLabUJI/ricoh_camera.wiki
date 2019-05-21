@@ -22,16 +22,18 @@ rosbag record --bz2 --limit=100 /cam_1/image_back_raw
 
 Finally, extract the images from the bags with:
 ```
-rosrun image_view image_saver image:=/cam_1/image_back_raw _filename_format:="back%04d.png"
+rosrun image_view image_saver image:=/cam_1/image_back_raw \
+  _filename_format:="back%04d.png"
 rosbag play back_camera.bag
 ```
 ```
-rosrun image_view image_saver image:=/cam_1/image_front_raw _filename_format:="front%04d.png"
+rosrun image_view image_saver image:=/cam_1/image_front_raw \
+  _filename_format:="front%04d.png"
 rosbag play front_camera.bag
 ```
 
 ## CamOdoCal
-### Inatallation
+### Installation
 We use a [Docker container](https://github.com/jacobs-robotics/docker-camodocal), with requisites:
 * [Docker](https://docs.docker.com/install/linux/docker-ce/ubuntu/) >= 1.12
 * [nvidia-docker2](https://github.com/nvidia/nvidia-docker/wiki/Installation-(version-2.0)) (Note that you need NVIDIA drivers)
@@ -60,3 +62,30 @@ The results are stored in the `output_data` folder as:
 * `front_camera_calib.yaml`
 
 ## Kalibr
+### Installation
+Clone the [repository](https://github.com/ethz-asl/kalibr) and follow the [installation instructions](https://github.com/ethz-asl/kalibr/wiki/installation).
+Requisites:
+* matplotlib 1.5.3: if a newer version is installed in your system, downgrade with
+```
+pip install 'matplotlib==1.5.3' --user --force-reinstall
+```
+
+### Calibration process
+
+Move the recorded bags to `calibration/kalibr`, `cd` there and run:
+```
+kalibr_calibrate_cameras --target checker_8x5.yaml --bag back_camera.bag --models omni-radtan --topics /cam_1/image_back_raw --show-extraction
+```
+```
+kalibr_calibrate_cameras --target checker_8x5.yaml --bag front_camera.bag --models omni-radtan --topics /cam_1/image_front_raw --show-extraction
+```
+
+The results are stored in the same folder as:
+* `camchain-back_camera.yaml`
+* `camchain-front_camera.yaml`
+
+Detailed results are written into the files:
+* `results-cam-back_camera.yaml`
+* `results-cam-front_camera.yaml`
+
+At this moment, an error prevents the generation of the PDF reports.
