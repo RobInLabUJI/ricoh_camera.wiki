@@ -74,10 +74,12 @@ pip install 'matplotlib==1.5.3' --user --force-reinstall
 
 Move the recorded bags to `calibration/kalibr`, `cd` there and run:
 ```
-kalibr_calibrate_cameras --target checker_8x5.yaml --bag back_camera.bag --models omni-radtan --topics /cam_1/image_back_raw --show-extraction
+kalibr_calibrate_cameras --target checker_8x5.yaml --bag back_camera.bag \
+  --models omni-radtan --topics /cam_1/image_back_raw --show-extraction
 ```
 ```
-kalibr_calibrate_cameras --target checker_8x5.yaml --bag front_camera.bag --models omni-radtan --topics /cam_1/image_front_raw --show-extraction
+kalibr_calibrate_cameras --target checker_8x5.yaml --bag front_camera.bag \
+  --models omni-radtan --topics /cam_1/image_front_raw --show-extraction
 ```
 
 The results are stored in the same folder as:
