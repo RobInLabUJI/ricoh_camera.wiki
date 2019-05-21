@@ -85,7 +85,7 @@ The results are stored in the same folder as:
 * `camchain-front_camera.yaml`
 
 Detailed results are written into the files:
-* `results-cam-back_camera.yaml`
-* `results-cam-front_camera.yaml`
+* `results-cam-back_camera.txt`
+* `results-cam-front_camera.txt`
 
 At this moment, an error prevents the generation of the PDF reports.
