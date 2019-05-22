@@ -1,4 +1,7 @@
-For the calibration of the fish-eye cameras we are going to use the Unified Projection Model  ([C. Mei, and P. Rives, _Single View Point Omnidirectional Camera Calibration from Planar Grids_, ICRA 2007](https://ieeexplore.ieee.org/document/4209702)).
+For the calibration of the fish-eye cameras several models are available:
+* Unified Camera Model  ([C. Mei, and P. Rives, _Single View Point Omnidirectional Camera Calibration from Planar Grids_, ICRA 2007](https://ieeexplore.ieee.org/document/4209702)).
+* Extended Unified Camera Model  ([B. Khomutenko, G. Garcia, P. Martinet, "An enhanced unified camera model", IEEE Robotics and Automation Letters, vol. 1, no. 1, pp. 137-144, Jan 2016](https://ieeexplore.ieee.org/document/7342909)).
+* Double Sphere Camera Model  ([V. Usenko, N. Demmel and D. Cremers, "The Double Sphere Camera Model," 2018 International Conference on 3D Vision (3DV), Verona, 2018](https://ieeexplore.ieee.org/document/8491007)).
 
 There are two software packages available for fish-eye camera calibration:
 * [CamOdoCal](https://github.com/hengli/camodocal)
