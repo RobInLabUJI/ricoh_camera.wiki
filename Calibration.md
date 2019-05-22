@@ -16,8 +16,8 @@ width=1280, height=720, frequency=1Hz, split=True, display=True
 Next, launch the capture process and record the data with [`rosbag`](http://wiki.ros.org/rosbag/Commandline), e.g. 100 images:
 ```
 roslaunch ricoh_camera capture.launch
-rosbag record --bz2 --limit=100 /cam_1/image_front_raw
-rosbag record --bz2 --limit=100 /cam_1/image_back_raw
+rosbag record --bz2 --limit=100 --output-name=front_camera.bag /cam_1/image_front_raw
+rosbag record --bz2 --limit=100 --output-name=back_camera.bag /cam_1/image_back_raw
 ```
 
 Finally, extract the images from the bags with:
@@ -62,15 +62,43 @@ The results are stored in the `output_data` folder as:
 * `front_camera_calib.yaml`
 
 ## Kalibr
-### Installation
-Clone the [repository](https://github.com/ethz-asl/kalibr) and follow the [installation instructions](https://github.com/ethz-asl/kalibr/wiki/installation).
-Requisites:
-* matplotlib 1.5.3: if a newer version is installed in your system, downgrade with
+### Use with Docker (recommended)
+Build Docker image with:
 ```
-pip install 'matplotlib==1.5.3' --user --force-reinstall
+git clone https://github.com/davvdg/ros-kalibr.git
+cd ros-kalibr
+docker build -t ros-kalibr .
 ```
 
-### Calibration process
+Alternatively, you can download an already-build image with:
+```
+docker pull davvdg/ros-kalibr
+```
+#### Calibration process
+Move the recorded bags to `calibration/kalibr`, and run:
+```
+xhost +
+roscd ricoh_camera/calibration/kalibr/
+./run_kalibr_calibrate_cameras_in_docker.bash omni-radtan cam_1 back
+./run_kalibr_calibrate_cameras_in_docker.bash omni-radtan cam_1 front
+./run_kalibr_calibrate_cameras_in_docker.bash eucm-none cam_1 back
+./run_kalibr_calibrate_cameras_in_docker.bash eucm-none cam_1 front
+./run_kalibr_calibrate_cameras_in_docker.bash ds-none cam_1 back
+./run_kalibr_calibrate_cameras_in_docker.bash ds-none cam_1 front
+```
+
+The results are stored in the folders `omni-radtan` (Unified Camera Model),
+`eucm-none` (Extended Unified Camera Model), and `ds-none` (Double Sphere Camera Model).
+
+### Local Installation
+Clone the [repository](https://github.com/ethz-asl/kalibr) and follow the [installation instructions](https://github.com/ethz-asl/kalibr/wiki/installation).
+Requisites:
+* matplotlib 1.5.1: if a newer version is installed in your system, downgrade with
+```
+pip install 'matplotlib==1.5.1' --user --force-reinstall
+```
+
+#### Calibration process
 
 Move the recorded bags to `calibration/kalibr`, `cd` there and run:
 ```
@@ -90,4 +118,3 @@ Detailed results are written into the files:
 * `results-cam-back_camera.txt`
 * `results-cam-front_camera.txt`
 
-At this moment, an error prevents the generation of the PDF reports.
