@@ -23,7 +23,7 @@ rosbag record --bz2 --limit=100 --output-name=front_camera.bag /cam_1/image_fron
 rosbag record --bz2 --limit=100 --output-name=back_camera.bag /cam_1/image_back_raw
 ```
 
-Finally, extract the images from the bags with:
+The bags can be directly used in [Kalibr](#kalibr); if using [CamOdocal](#camodocal) you should extract the images from the bags with:
 ```
 rosrun image_view image_saver image:=/cam_1/image_back_raw \
   _filename_format:="back%04d.png"
