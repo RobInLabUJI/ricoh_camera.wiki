@@ -1,4 +1,4 @@
-## Build the Docker image
+### Build the Docker image
 ```
 docker build -t ricoh_camera .
 ```
