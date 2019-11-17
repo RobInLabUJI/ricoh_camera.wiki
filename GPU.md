@@ -1,5 +1,6 @@
 # System configuration
 * Ubuntu 18.04
+* ROS Melodic
 * Graphics Processor: GeForce 940M
 * NVIDIA Driver Version: 418.87.01
 ## Install CUDA 10.1
@@ -34,3 +35,12 @@
           -D BUILD_opencv_cudacodec=OFF ..
     make -j4
     sudo make install
+## Compile ROS packages
+    mkdir -p ~/catkin_ws/src
+    cd ~/catkin_ws/src
+    git clone https://github.com/ros-perception/image_common.git
+    git clone https://github.com/ros-perception/vision_opencv.git
+    git clone https://github.com/ros-perception/image_pipeline.git
+    git clone https://github.com/RobInLabUJI/ricoh_camera.git
+    cd ..
+    catkin_make -DOpenCV_DIR=/usr/local/share/OpenCV
