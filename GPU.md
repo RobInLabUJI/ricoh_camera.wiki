@@ -11,7 +11,7 @@
     sudo add-apt-repository "deb http://developer.download.nvidia.com/compute/cuda/repos/ubuntu1804/x86_64/ /"
     sudo apt-get update
     sudo apt-get -y install cuda
-## Install OpenCV
+## Install OpenCV 3.4
     cd ~/Downloads/
     wget -O opencv.zip https://github.com/Itseez/opencv/archive/3.4.0.zip
     wget -O opencv_contrib.zip https://github.com/Itseez/opencv_contrib/archive/3.4.0.zip
